@@ -1,7 +1,7 @@
 (function () {
   const CONTENT = {
   "kind": "list",
-  "series": "Mẹo Tết #15",
+  "series": "",
   "hook": [
     "3 mẹo trang trí",
     "nhà đón Tết giá rẻ"

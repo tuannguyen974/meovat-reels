@@ -1,7 +1,7 @@
 (function () {
   const CONTENT = {
   "kind": "quiz",
-  "series": "Mẹo Tết #17",
+  "series": "",
   "hook": [
     "Mẹo an toàn",
     "ngày Tết: đúng hay sai?"
