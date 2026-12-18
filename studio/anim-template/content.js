@@ -1,56 +1,56 @@
 (function () {
   const CONTENT = {
   "hook": [
-    "Tủ đồ lúc nào",
-    "cũng bừa bộn?"
+    "Làm cá xong",
+    "tay tanh mãi?"
   ],
-  "hero": "👕",
-  "heroBad": "😵",
+  "hero": "✋",
+  "heroBad": "🐟",
   "steps": [
     {
       "props": [
-        "📏",
-        "👕"
+        "🍋",
+        "✋"
+      ],
+      "motion": "wipe",
+      "text": "Chà tay với nước cốt chanh"
+    },
+    {
+      "props": [
+        "🧼",
+        "✋"
+      ],
+      "motion": "wipe",
+      "text": "Rửa lại bằng xà phòng, nước ấm"
+    },
+    {
+      "props": [
+        "🧻",
+        "✋"
       ],
       "motion": "default",
-      "text": "Gấp áo thành hình chữ nhật dài"
-    },
-    {
-      "props": [
-        "👕",
-        "🌀"
-      ],
-      "motion": "spin",
-      "text": "Cuộn tròn từ dưới lên"
-    },
-    {
-      "props": [
-        "📦",
-        "👕"
-      ],
-      "motion": "drop",
-      "text": "Xếp đứng thành hàng trong ngăn"
+      "text": "Lau khô tay bằng khăn sạch"
     }
   ],
   "before": {
-    "emoji": "😵",
+    "emoji": "🐟",
     "label": "TRƯỚC"
   },
   "after": {
-    "emoji": "👕",
+    "emoji": "✋",
     "label": "SAU"
   },
   "win": [
-    "GỌN GÀNG",
-    "dễ tìm đồ!"
+    "HẾT TANH",
+    "sạch tay!"
   ],
   "ask": [
-    "Bạn xếp quần áo",
-    "kiểu nào?"
+    "Tuần sau bạn muốn",
+    "xem mẹo gì?"
   ],
-  "a": "1 = Gấp chồng",
-  "b": "2 = Cuộn tròn",
-  "color": "#3C9D6B"
+  "a": "1 = Mẹo bếp Tết",
+  "b": "2 = Mẹo dọn nhà",
+  "color": "#E8604A"
 };
   if (typeof module !== 'undefined') module.exports = CONTENT; else globalThis.CONTENT = CONTENT;
 })();

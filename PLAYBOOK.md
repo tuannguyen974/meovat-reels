@@ -7,6 +7,11 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 - Windsor.ai `facebook_organic` account 916106075121434 (đọc số liệu Page).
 - Video công khai: https://raw.githubusercontent.com/tuannguyen974/meovat-reels/main/videos/<file>.mp4
 
+
+## TẠM DỪNG (18/12/2026, theo yêu cầu của Tuấn)
+Tuấn muốn ưu tiên video avatar có hình và giọng. KHÔNG làm thêm video hoạt hình / danh sách / đúng-sai và KHÔNG hẹn giờ lô mới cho tới khi Tuấn nói tiếp. Các bài đã hẹn đến 03/01 giữ nguyên, không xóa.
+Lô 04–10/01 đã render 13/14 video (thiếu 2027-01-10-1130), nằm trong `videos/`, CHƯA hẹn giờ.
+
 ## Hai khung giờ mỗi ngày (giờ VN)
 - **20:00 – video hoạt hình** (mẫu nhanh `studio/anim-template`: chỉ viết `content/<ngày>-2000-<slug>.js` với đạo cụ emoji + chuyển động chop/drop/cover/wipe/pour/spin, rồi `studio/anim-template/make.sh`). Mẫu vẽ tay `studio/tay-can-am` chỉ dùng cho video đặc biệt. Bảng A.
 - **11:30 – video mẫu danh sách / đúng-sai** (mẫu `studio/list-template`, chỉ viết file nội dung `content/<ngày>-1130.js` rồi chạy `studio/list-template/make.sh content/<ngày>-1130.js videos/<ngày>-1130.mp4`). Bảng B.

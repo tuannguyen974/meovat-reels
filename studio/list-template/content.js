@@ -1,24 +1,24 @@
 (function () {
   const CONTENT = {
   "kind": "list",
-  "series": "Mẹo Tết #5",
+  "series": "Mẹo Tết #19",
   "hook": [
-    "3 mẹo giữ hoa Tết",
-    "tươi lâu"
+    "3 mẹo chọn",
+    "dưa hấu Tết ngon"
   ],
-  "color": "#E8604A",
+  "color": "#3C9D6B",
   "items": [
     {
-      "title": "Cắt xéo gốc",
-      "text": "Cắt xéo gốc hoa trong nước để hoa hút nước tốt hơn"
+      "title": "Cuống còn tươi",
+      "text": "Chọn quả có cuống còn xanh, không héo khô"
     },
     {
-      "title": "Thay nước mỗi ngày",
-      "text": "Thay nước sạch hằng ngày, rửa bình để tránh nhớt"
+      "title": "Vệt tiếp đất vàng",
+      "text": "Chỗ quả nằm trên đất có màu vàng kem là quả đủ chín"
     },
     {
-      "title": "Tránh nắng gắt",
-      "text": "Đặt bình hoa xa nắng gắt và xa máy sưởi"
+      "title": "Gõ nghe tiếng",
+      "text": "Gõ nhẹ nghe tiếng bộp trầm, không quá vang"
     }
   ],
   "cta": [
