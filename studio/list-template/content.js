@@ -1,24 +1,24 @@
 (function () {
   const CONTENT = {
   "kind": "list",
-  "series": "3 mẹo nhanh #4",
+  "series": "Mẹo Tết #5",
   "hook": [
-    "3 mẹo tiết kiệm",
-    "nước mỗi ngày"
+    "3 mẹo giữ hoa Tết",
+    "tươi lâu"
   ],
-  "color": "#3C9D6B",
+  "color": "#E8604A",
   "items": [
     {
-      "title": "Khóa vòi khi đánh răng",
-      "text": "Chỉ mở nước khi súc miệng, mỗi lần tiết kiệm vài lít"
+      "title": "Cắt xéo gốc",
+      "text": "Cắt xéo gốc hoa trong nước để hoa hút nước tốt hơn"
     },
     {
-      "title": "Tắm vòi sen",
-      "text": "Tắm vòi sen ngắn tốn ít nước hơn nhiều so với tắm bồn"
+      "title": "Thay nước mỗi ngày",
+      "text": "Thay nước sạch hằng ngày, rửa bình để tránh nhớt"
     },
     {
-      "title": "Tận dụng nước rửa rau",
-      "text": "Hứng nước rửa rau lần cuối để tưới cây hoặc lau sàn"
+      "title": "Tránh nắng gắt",
+      "text": "Đặt bình hoa xa nắng gắt và xa máy sưởi"
     }
   ],
   "cta": [
