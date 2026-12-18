@@ -7,28 +7,62 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 - Windsor.ai `facebook_organic` account 916106075121434 (đọc số liệu Page).
 - Video công khai: https://raw.githubusercontent.com/tuannguyen974/meovat-reels/main/videos/<file>.mp4
 
-## Lịch đăng (20:00 giờ VN, mỗi ngày 1 Reels)
-| Ngày | Slug | Ý tưởng | Câu mở 3 giây | Hashtag chủ đề | Trạng thái |
-|---|---|---|---|---|---|
-| 2026-12-21 | tay-can-am | Tẩy cặn ấm bằng chanh/giấm | Ấm đun nước nhà bạn có lớp cặn trắng này không? | #donnhadontet | ĐÃ HẸN (Metricool 474031138) |
-| 2026-12-22 | rau-thom | Bảo quản rau thơm tươi 2 tuần | Rau mùi mua về hai hôm đã héo? | #meobepnuc | |
-| 2026-12-23 | goi-qua | Gói quà Giáng sinh/Tết bằng giấy báo | Món quà trước/sau khi gói | #tietkiem | |
-| 2026-12-24 | giu-am-phong | Giữ ấm phòng ngủ không cần máy sưởi | Phòng lạnh quá? Thử 3 cách này | #meovatcuocsong | |
-| 2026-12-25 | boc-toi | Bóc tỏi nhanh trong 10 giây | Đếm ngược 10 giây | #meobepnuc | |
-| 2026-12-26 | gap-quan-ao | Gấp quần áo gọn cho tủ nhỏ | Tủ bừa bộn → gọn gàng | #donnhadontet | |
-| 2026-12-27 | lam-sach-rem | Làm sạch rèm không cần tháo | Đừng tháo rèm ra giặt nữa! (kết: Tuần sau muốn xem mẹo gì?) | #donnhadontet | |
-| 2026-12-28 | tiet-kiem-dien | Tiết kiệm tiền điện mùa lạnh | Hóa đơn điện tháng này tăng? | #tietkiem | |
-| 2026-12-29 | chong-dau-ban | Chống dầu bắn khi chiên | Cảnh dầu bắn tung tóe | #meobepnuc | |
-| 2026-12-30 | khu-mui-tu-lanh | Khử mùi tủ lạnh bằng bã cà phê | Mở tủ lạnh ra là có mùi? Thử cái này | #donnhadontet | |
-| 2026-12-31 | ra-dong-thit | Rã đông thịt nhanh, an toàn | Quên rã đông thịt? Cứu ngay | #meobepnuc | |
-| 2027-01-01 | go-roi-day | Gỡ rối dây sạc gọn trong 1 phút | Năm mới gọn gàng: cảnh mớ dây rối | #meovatcuocsong | |
-| 2027-01-02 | lau-kinh | Lau kính không vệt bằng giấy báo | Cảnh trước/sau cửa kính | #donnhadontet | |
-| 2027-01-03 | sac-pin | Sạc điện thoại đúng cách, bền pin | Bạn đang sạc sai cách | #meovatcuocsong | |
+## Hai khung giờ mỗi ngày (giờ VN)
+- **20:00 – video hoạt hình** (mẫu `studio/tay-can-am`, viết lại score.js + film.js cho từng mẹo). Bảng A.
+- **11:30 – video mẫu danh sách / đúng-sai** (mẫu `studio/list-template`, chỉ viết file nội dung `content/<ngày>-1130.js` rồi chạy `studio/list-template/make.sh content/<ngày>-1130.js videos/<ngày>-1130.mp4`). Bảng B.
+- Sau 2 tuần (từ 04/01) gọi Metricool `getBestTimeToPostByNetwork` để chỉnh 2 khung giờ.
 
-## Mỗi lần chạy (giữ gọn để tiết kiệm lượt dùng)
-1. Chọn ngày sớm nhất chưa có trạng thái "ĐÃ HẸN" và cách hôm nay tối đa 3 ngày. Không có thì bỏ qua bước 2–5.
-2. Làm video bằng skill animation-studio: `cp -r studio/tay-can-am studio/<slug>`, viết lại `score.js` + `film.js` (giữ cấu trúc: hook 0–4s, BƯỚC 1/2/3 mỗi bước 1 câu chữ to, cảnh trước/sau, CTA "Comment 1 hoặc 2"), 9:16, 20–30 giây, chữ Inter 800 tiếng Việt, chỉ đưa mẹo an toàn, đúng sự thật. Render `node song.js && node engine/render.js video && node engine/render.js mux && node engine/render.js verify`. Xem `render.js sheet` 1 lần để kiểm tra chữ không bị che.
-3. Copy MP4 vào `videos/<ngày>-<slug>.mp4`, chú thích vào `videos/<ngày>-caption.txt` (dòng 1: từ khóa + lợi ích; dòng 2–4: 3 bước; câu hỏi mời bình luận; hashtag `#meovat #meovatcuocsong #meohay` + hashtag chủ đề). Không commit thư mục `out/`.
-4. Commit + push lên `main`, kiểm tra link raw trả 200.
-5. Metricool `createScheduledPost` blogId 9026399, 20:00 Asia/Bangkok, providers facebook (REEL), tiktok, youtube (short, madeForKids false, category HOWTO_STYLE, tiêu đề có #shorts). Ghi id vào cột Trạng thái, commit.
-6. Báo cáo: Metricool `getScheduledPosts` (trạng thái bài hôm qua) + số liệu Reels/Page hôm qua (Windsor `facebook_organic` hoặc Metricool analytics: lượt xem, tiếp cận, tương tác, người theo dõi mới). Viết 4–6 dòng tiếng Việt.
+## Bảng A – 20:00 hoạt hình
+| Ngày | Slug | Ý tưởng | Câu mở 3 giây | Hashtag chủ đề | Sản phẩm Shopee | Trạng thái |
+|---|---|---|---|---|---|---|
+| 2026-12-21 | tay-can-am | Tẩy cặn ấm bằng chanh/giấm | Ấm đun nước nhà bạn có lớp cặn trắng này không? | #donnhadontet | | ĐÃ HẸN (Metricool 474031138) |
+| 2026-12-22 | rau-thom | Bảo quản rau thơm tươi 2 tuần | Rau mùi mua về hai hôm đã héo? | #meobepnuc | | |
+| 2026-12-23 | goi-qua | Gói quà Giáng sinh/Tết bằng giấy báo | Món quà trước/sau khi gói | #tietkiem | | |
+| 2026-12-24 | giu-am-phong | Giữ ấm phòng ngủ không cần máy sưởi | Phòng lạnh quá? Thử 3 cách này | #meovatcuocsong | | |
+| 2026-12-25 | boc-toi | Bóc tỏi nhanh trong 10 giây | Đếm ngược 10 giây | #meobepnuc | | |
+| 2026-12-26 | gap-quan-ao | Gấp quần áo gọn cho tủ nhỏ | Tủ bừa bộn → gọn gàng | #donnhadontet | | |
+| 2026-12-27 | lam-sach-rem | Làm sạch rèm không cần tháo | Đừng tháo rèm ra giặt nữa! (kết: Tuần sau muốn xem mẹo gì?) | #donnhadontet | | |
+| 2026-12-28 | tiet-kiem-dien | Tiết kiệm tiền điện mùa lạnh | Hóa đơn điện tháng này tăng? | #tietkiem | | |
+| 2026-12-29 | chong-dau-ban | Chống dầu bắn khi chiên | Cảnh dầu bắn tung tóe | #meobepnuc | | |
+| 2026-12-30 | khu-mui-tu-lanh | Khử mùi tủ lạnh bằng bã cà phê | Mở tủ lạnh ra là có mùi? Thử cái này | #donnhadontet | | |
+| 2026-12-31 | ra-dong-thit | Rã đông thịt nhanh, an toàn | Quên rã đông thịt? Cứu ngay | #meobepnuc | | |
+| 2027-01-01 | go-roi-day | Gỡ rối dây sạc gọn trong 1 phút | Năm mới gọn gàng: cảnh mớ dây rối | #meovatcuocsong | | |
+| 2027-01-02 | lau-kinh | Lau kính không vệt bằng giấy báo | Cảnh trước/sau cửa kính | #donnhadontet | | |
+| 2027-01-03 | sac-pin | Sạc điện thoại đúng cách, bền pin | Bạn đang sạc sai cách | #meovatcuocsong | | |
+
+Từ 01/01/2027 trở đi, mỗi lần viết ý tưởng mới cho bảng A và B thì đặt tên chuỗi **"Mẹo Tết #N"** (đánh số liên tục đến #30 vào 06/02/2027), ưu tiên dọn nhà, sắm Tết, bếp Tết, tiết kiệm. Mỗi Chủ nhật viết sẵn 14 ý tưởng cho tuần sau vào hai bảng.
+
+## Bảng B – 11:30 danh sách / đúng-sai
+| Ngày | File nội dung | Kiểu | Sản phẩm Shopee | Trạng thái |
+|---|---|---|---|---|
+| 2026-12-22 | content/2026-12-22-1130.js | 3 mẹo tiết kiệm gas | | |
+| 2026-12-23 | content/2026-12-23-1130.js | Đúng/sai chuối | | |
+| 2026-12-24 | content/2026-12-24-1130.js | 3 mẹo phơi đồ | | |
+| 2026-12-25 | content/2026-12-25-1130.js | Đúng/sai bếp | | |
+| 2026-12-26 | content/2026-12-26-1130.js | 3 mẹo khử mùi giày | | |
+| 2026-12-27 | content/2026-12-27-1130.js | Đúng/sai chất tẩy | | |
+| 2026-12-28 | content/2026-12-28-1130.js | 3 mẹo tiết kiệm nước | | |
+
+## Quy tắc nội dung
+- Reels 15–25 giây; khung đầu tiên đã là kết quả hoặc câu hỏi đau, chữ to giữa màn hình, không logo, không giới thiệu.
+- Chỉ mẹo an toàn, đúng sự thật; không mẹo điện, gas, trộn hóa chất nguy hiểm (trừ khi là cảnh báo).
+- Cột Sản phẩm Shopee: ghi 1 món thật sự dùng trong mẹo. Khi Tuấn đã có link Shopee Affiliate (ghi ở mục Link bên dưới), đưa link vào `firstCommentText` của bài Facebook kèm chữ "link tiếp thị liên kết". Chưa có link thì để trống.
+
+## Chú thích theo nền tảng (tạo 2 bài Metricool cho mỗi video)
+1. **Facebook** (providers facebook, facebookData.type REEL): dòng 1 từ khóa + lợi ích, 2–3 dòng tóm tắt bước, câu hỏi A/B mời bình luận ("Comment 1 hoặc 2"), hashtag `#meovat #meovatcuocsong #meohay` + 1 chủ đề.
+2. **TikTok + YouTube Shorts** (providers tiktok, youtube): dòng đầu là đúng cụm từ người ta gõ tìm ("cách tẩy cặn ấm siêu tốc"), sau đó 1–2 câu, 3–5 hashtag. youtubeData: type short, tiêu đề dưới 60 ký tự có từ khóa + #shorts, madeForKids false, category HOWTO_STYLE.
+
+## Link Shopee Affiliate
+(chưa có)
+
+## Mỗi lần chạy hằng ngày (9:36) – giữ gọn
+1. `git pull`. Đếm số ngày phía trước đã hẹn cho từng bảng.
+2. **Làm theo lô:** nếu bảng A còn dưới 2 ngày đã hẹn, làm 3 video hoạt hình cho 3 ngày tiếp theo. Nếu bảng B còn dưới 2 ngày, viết 7 file nội dung cho 7 ngày tiếp và render cả lô bằng make.sh. Không đủ điều kiện thì bỏ qua bước này (chỉ báo cáo).
+3. Mỗi video: render, `verify` phải ✓, xem `render.js sheet` 1 lần cho video hoạt hình. Copy vào `videos/`, copy thêm vào `/mnt/project-files/reels/`. Commit + push, kiểm tra link raw trả 200.
+4. Hẹn giờ Metricool (blogId 9026399, Asia/Bangkok) theo mục Chú thích theo nền tảng, ghi id vào cột Trạng thái, commit.
+5. **Báo cáo ngày** (4–6 dòng tiếng Việt): bài hôm qua đã đăng chưa (getScheduledPosts), lượt xem, tiếp cận, tương tác, follower mới trên FB/TikTok/YouTube (Metricool analytics; Windsor facebook_organic nếu thiếu).
+6. **Chủ nhật thêm:**
+   - Báo cáo tuần: xếp hạng video theo lượt xem, chia sẻ+lưu, follower mới trên cả 3 nền tảng; so với mốc tuần trong [Lộ trình 30 ngày](https://claude.ai/artifact/7FHxMkVSN4RJ26WL3q99X8). Kiểu nào thắng thì tuần sau 70% theo kiểu đó.
+   - Video YouTube dài: ghép các video trong tuần thành 1 video 16:9 (`ffmpeg` concat, nền mờ 1920x1080), tiêu đề "N mẹo vặt hay nhất tuần …", hẹn đăng YouTube (type video) 19:00 Chủ nhật.
+   - Viết 14 ý tưởng tuần sau vào bảng A và B.
+7. Hết hạn mức giữa tuần: giữ video, bỏ báo cáo ngày trước.
