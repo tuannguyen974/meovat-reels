@@ -10,7 +10,12 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 
 ## TẠM DỪNG (18/12/2026, theo yêu cầu của Tuấn)
 Tuấn muốn ưu tiên video avatar có hình và giọng. KHÔNG làm thêm video hoạt hình / danh sách / đúng-sai và KHÔNG hẹn giờ lô mới cho tới khi Tuấn nói tiếp. Các bài đã hẹn đến 03/01 giữ nguyên, không xóa.
-Lô 04–10/01 đã render 13/14 video (thiếu 2027-01-10-1130), nằm trong `videos/`, CHƯA hẹn giờ.
+Lô 04–10/01 (13 video, thiếu 2027-01-10-1130) ĐÃ HẸN DỒN vào 19–21/12 theo yêu cầu Tuấn (đăng hết trong 3 ngày), mỗi video 2 bài (FB / TT+YT), thêm khung 07:30, 17:00, 21:30:
+- 19/12: 07:30 danh-bong-dong · 11:30 list 01-04 · 17:00 luoc-trung · 20:00 chon-ca-tuoi · 21:30 quiz 01-05
+- 20/12: 07:30 khay-hop-giay · 11:30 list 01-06 · 17:00 say-giay · 20:00 chong-moc · 21:30 quiz 01-07
+- 21/12: 07:30 list 01-08 · 11:30 khu-tanh-tay · 17:00 quiz 01-09 · (20:00 tay-can-am đã hẹn trước)
+Video list 01-04..09 đã render lại bỏ nhãn "Mẹo Tết #". Các dòng Bảng A/B ngày 04–10/01 KHÔNG còn đăng ngày đó nữa (lịch 04/01 trở đi đang trống).
+Bước tiếp theo theo Tuấn: video mô phỏng người + giọng (avatar), làm ở thread khác.
 
 ## Hai khung giờ mỗi ngày (giờ VN)
 - **20:00 – video hoạt hình** (mẫu nhanh `studio/anim-template`: chỉ viết `content/<ngày>-2000-<slug>.js` với đạo cụ emoji + chuyển động chop/drop/cover/wipe/pour/spin, rồi `studio/anim-template/make.sh`). Mẫu vẽ tay `studio/tay-can-am` chỉ dùng cho video đặc biệt. Bảng A.
