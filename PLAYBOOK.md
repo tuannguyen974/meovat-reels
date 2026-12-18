@@ -8,7 +8,7 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 - Video công khai: https://raw.githubusercontent.com/tuannguyen974/meovat-reels/main/videos/<file>.mp4
 
 ## Hai khung giờ mỗi ngày (giờ VN)
-- **20:00 – video hoạt hình** (mẫu `studio/tay-can-am`, viết lại score.js + film.js cho từng mẹo). Bảng A.
+- **20:00 – video hoạt hình** (mẫu nhanh `studio/anim-template`: chỉ viết `content/<ngày>-2000-<slug>.js` với đạo cụ emoji + chuyển động chop/drop/cover/wipe/pour/spin, rồi `studio/anim-template/make.sh`). Mẫu vẽ tay `studio/tay-can-am` chỉ dùng cho video đặc biệt. Bảng A.
 - **11:30 – video mẫu danh sách / đúng-sai** (mẫu `studio/list-template`, chỉ viết file nội dung `content/<ngày>-1130.js` rồi chạy `studio/list-template/make.sh content/<ngày>-1130.js videos/<ngày>-1130.mp4`). Bảng B.
 - Sau 2 tuần (từ 04/01) gọi Metricool `getBestTimeToPostByNetwork` để chỉnh 2 khung giờ.
 
@@ -16,21 +16,21 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 | Ngày | Slug | Ý tưởng | Câu mở 3 giây | Hashtag chủ đề | Sản phẩm Shopee | Trạng thái |
 |---|---|---|---|---|---|---|
 | 2026-12-21 | tay-can-am | Tẩy cặn ấm bằng chanh/giấm | Ấm đun nước nhà bạn có lớp cặn trắng này không? | #donnhadontet | | ĐÃ HẸN (FB+TT+YT chung 1 bài: 474031138) |
-| 2026-12-22 | rau-thom | Bảo quản rau thơm tươi 2 tuần | Rau mùi mua về hai hôm đã héo? | #meobepnuc | | |
-| 2026-12-23 | goi-qua | Gói quà Giáng sinh/Tết bằng giấy báo | Món quà trước/sau khi gói | #tietkiem | | |
-| 2026-12-24 | giu-am-phong | Giữ ấm phòng ngủ không cần máy sưởi | Phòng lạnh quá? Thử 3 cách này | #meovatcuocsong | | |
-| 2026-12-25 | boc-toi | Bóc tỏi nhanh trong 10 giây | Đếm ngược 10 giây | #meobepnuc | | |
-| 2026-12-26 | gap-quan-ao | Gấp quần áo gọn cho tủ nhỏ | Tủ bừa bộn → gọn gàng | #donnhadontet | | |
-| 2026-12-27 | lam-sach-rem | Làm sạch rèm không cần tháo | Đừng tháo rèm ra giặt nữa! (kết: Tuần sau muốn xem mẹo gì?) | #donnhadontet | | |
-| 2026-12-28 | tiet-kiem-dien | Tiết kiệm tiền điện mùa lạnh | Hóa đơn điện tháng này tăng? | #tietkiem | | |
-| 2026-12-29 | chong-dau-ban | Chống dầu bắn khi chiên | Cảnh dầu bắn tung tóe | #meobepnuc | | |
-| 2026-12-30 | khu-mui-tu-lanh | Khử mùi tủ lạnh bằng bã cà phê | Mở tủ lạnh ra là có mùi? Thử cái này | #donnhadontet | | |
-| 2026-12-31 | ra-dong-thit | Rã đông thịt nhanh, an toàn | Quên rã đông thịt? Cứu ngay | #meobepnuc | | |
-| 2027-01-01 | go-roi-day | Gỡ rối dây sạc gọn trong 1 phút | Năm mới gọn gàng: cảnh mớ dây rối | #meovatcuocsong | | |
-| 2027-01-02 | lau-kinh | Lau kính không vệt bằng giấy báo | Cảnh trước/sau cửa kính | #donnhadontet | | |
-| 2027-01-03 | sac-pin | Sạc điện thoại đúng cách, bền pin | Bạn đang sạc sai cách | #meovatcuocsong | | |
+| 2026-12-22 | rau-thom | Bảo quản rau thơm tươi 2 tuần | Rau mùi mua về hai hôm đã héo? | #meobepnuc | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-23 | goi-qua | Gói quà Giáng sinh/Tết bằng giấy báo | Món quà trước/sau khi gói | #tietkiem | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-24 | giu-am-phong | Giữ ấm phòng ngủ không cần máy sưởi | Phòng lạnh quá? Thử 3 cách này | #meovatcuocsong | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-25 | boc-toi | Bóc tỏi nhanh trong 10 giây | Đếm ngược 10 giây | #meobepnuc | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-26 | gap-quan-ao | Gấp quần áo gọn cho tủ nhỏ | Tủ bừa bộn → gọn gàng | #donnhadontet | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-27 | lam-sach-rem | Làm sạch rèm không cần tháo | Đừng tháo rèm ra giặt nữa! (kết: Tuần sau muốn xem mẹo gì?) | #donnhadontet | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-28 | tiet-kiem-dien | Tiết kiệm tiền điện mùa lạnh | Hóa đơn điện tháng này tăng? | #tietkiem | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-29 | chong-dau-ban | Chống dầu bắn khi chiên | Cảnh dầu bắn tung tóe | #meobepnuc | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-30 | khu-mui-tu-lanh | Khử mùi tủ lạnh bằng bã cà phê | Mở tủ lạnh ra là có mùi? Thử cái này | #donnhadontet | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2026-12-31 | ra-dong-thit | Rã đông thịt nhanh, an toàn | Quên rã đông thịt? Cứu ngay | #meobepnuc | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2027-01-01 | go-roi-day | Gỡ rối dây sạc gọn trong 1 phút | Năm mới gọn gàng: cảnh mớ dây rối | #meovatcuocsong | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2027-01-02 | lau-kinh | Lau kính không vệt bằng giấy báo | Cảnh trước/sau cửa kính | #donnhadontet | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
+| 2027-01-03 | sac-pin | Sạc điện thoại đúng cách, bền pin | Bạn đang sạc sai cách | #meovatcuocsong | | ĐÃ HẸN (anim-template, FB + TT/YT riêng) |
 
-Từ 01/01/2027 trở đi, mỗi lần viết ý tưởng mới cho bảng A và B thì đặt tên chuỗi **"Mẹo Tết #N"** (đánh số liên tục đến #30 vào 06/02/2027), ưu tiên dọn nhà, sắm Tết, bếp Tết, tiết kiệm. Mỗi Chủ nhật viết sẵn 14 ý tưởng cho tuần sau vào hai bảng.
+Từ 01/01/2027 trở đi, mỗi lần viết ý tưởng mới cho bảng A và B thì đặt tên chuỗi **"Mẹo Tết #N"** (đánh số liên tục (đã dùng #1–#6 đến 03/01, tiếp theo là #7) đến #30 vào 06/02/2027), ưu tiên dọn nhà, sắm Tết, bếp Tết, tiết kiệm. Mỗi Chủ nhật viết sẵn 14 ý tưởng cho tuần sau vào hai bảng.
 
 ## Bảng B – 11:30 danh sách / đúng-sai
 | Ngày | File nội dung | Kiểu | Sản phẩm Shopee | Trạng thái |
@@ -42,6 +42,12 @@ Từ 01/01/2027 trở đi, mỗi lần viết ý tưởng mới cho bảng A và
 | 2026-12-26 | content/2026-12-26-1130.js | 3 mẹo khử mùi giày | | ĐÃ HẸN (FB / TT+YT: 474052833 / 474052841) |
 | 2026-12-27 | content/2026-12-27-1130.js | Đúng/sai chất tẩy | | ĐÃ HẸN (FB / TT+YT: 474052849 / 474052858) |
 | 2026-12-28 | content/2026-12-28-1130.js | 3 mẹo tiết kiệm nước | | ĐÃ HẸN (FB / TT+YT: 474052871 / 474052889) |
+| 2026-12-29 | content/2026-12-29-1130.js | Đúng/sai dọn nhà | | ĐÃ HẸN |
+| 2026-12-30 | content/2026-12-30-1130.js | 3 mẹo xếp tủ lạnh | | ĐÃ HẸN |
+| 2026-12-31 | content/2026-12-31-1130.js | Đúng/sai tiệc tất niên | | ĐÃ HẸN |
+| 2027-01-01 | content/2027-01-01-1130.js | Mẹo Tết #1 dọn nhà | | ĐÃ HẸN |
+| 2027-01-02 | content/2027-01-02-1130.js | Mẹo Tết #3 sắm Tết | | ĐÃ HẸN |
+| 2027-01-03 | content/2027-01-03-1130.js | Mẹo Tết #5 hoa Tết | | ĐÃ HẸN |
 
 ## Quy tắc nội dung
 - Reels 15–25 giây; khung đầu tiên đã là kết quả hoặc câu hỏi đau, chữ to giữa màn hình, không logo, không giới thiệu.
