@@ -15,7 +15,7 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 ## Bảng A – 20:00 hoạt hình
 | Ngày | Slug | Ý tưởng | Câu mở 3 giây | Hashtag chủ đề | Sản phẩm Shopee | Trạng thái |
 |---|---|---|---|---|---|---|
-| 2026-12-21 | tay-can-am | Tẩy cặn ấm bằng chanh/giấm | Ấm đun nước nhà bạn có lớp cặn trắng này không? | #donnhadontet | | ĐÃ HẸN (Metricool 474031138) |
+| 2026-12-21 | tay-can-am | Tẩy cặn ấm bằng chanh/giấm | Ấm đun nước nhà bạn có lớp cặn trắng này không? | #donnhadontet | | ĐÃ HẸN (FB+TT+YT chung 1 bài: 474031138) |
 | 2026-12-22 | rau-thom | Bảo quản rau thơm tươi 2 tuần | Rau mùi mua về hai hôm đã héo? | #meobepnuc | | |
 | 2026-12-23 | goi-qua | Gói quà Giáng sinh/Tết bằng giấy báo | Món quà trước/sau khi gói | #tietkiem | | |
 | 2026-12-24 | giu-am-phong | Giữ ấm phòng ngủ không cần máy sưởi | Phòng lạnh quá? Thử 3 cách này | #meovatcuocsong | | |
@@ -35,13 +35,13 @@ Từ 01/01/2027 trở đi, mỗi lần viết ý tưởng mới cho bảng A và
 ## Bảng B – 11:30 danh sách / đúng-sai
 | Ngày | File nội dung | Kiểu | Sản phẩm Shopee | Trạng thái |
 |---|---|---|---|---|
-| 2026-12-22 | content/2026-12-22-1130.js | 3 mẹo tiết kiệm gas | | |
-| 2026-12-23 | content/2026-12-23-1130.js | Đúng/sai chuối | | |
-| 2026-12-24 | content/2026-12-24-1130.js | 3 mẹo phơi đồ | | |
-| 2026-12-25 | content/2026-12-25-1130.js | Đúng/sai bếp | | |
-| 2026-12-26 | content/2026-12-26-1130.js | 3 mẹo khử mùi giày | | |
-| 2026-12-27 | content/2026-12-27-1130.js | Đúng/sai chất tẩy | | |
-| 2026-12-28 | content/2026-12-28-1130.js | 3 mẹo tiết kiệm nước | | |
+| 2026-12-22 | content/2026-12-22-1130.js | 3 mẹo tiết kiệm gas | | ĐÃ HẸN (FB / TT+YT: 474051977 / 474052422) |
+| 2026-12-23 | content/2026-12-23-1130.js | Đúng/sai chuối | | ĐÃ HẸN (FB / TT+YT: 474051995 / 474052430) |
+| 2026-12-24 | content/2026-12-24-1130.js | 3 mẹo phơi đồ | | ĐÃ HẸN (FB / TT+YT: 474052443 / 474052454) |
+| 2026-12-25 | content/2026-12-25-1130.js | Đúng/sai bếp | | ĐÃ HẸN (FB / TT+YT: 474052468 / 474052475) |
+| 2026-12-26 | content/2026-12-26-1130.js | 3 mẹo khử mùi giày | | ĐÃ HẸN (FB / TT+YT: 474052833 / 474052841) |
+| 2026-12-27 | content/2026-12-27-1130.js | Đúng/sai chất tẩy | | ĐÃ HẸN (FB / TT+YT: 474052849 / 474052858) |
+| 2026-12-28 | content/2026-12-28-1130.js | 3 mẹo tiết kiệm nước | | ĐÃ HẸN (FB / TT+YT: 474052871 / 474052889) |
 
 ## Quy tắc nội dung
 - Reels 15–25 giây; khung đầu tiên đã là kết quả hoặc câu hỏi đau, chữ to giữa màn hình, không logo, không giới thiệu.
