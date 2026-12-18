@@ -1,0 +1,7 @@
+@font-face{font-family:Inter;src:url(../../studio/list-template/engine/fonts/Inter-800.ttf);font-weight:800}
+@font-face{font-family:Inter;src:url(../../studio/list-template/engine/fonts/Inter-700.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter;color:#1E2433;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#FFF8EC 0%,#FFF1DC 55%,#F6E3C8 100%)}
+.b{position:absolute;border-radius:50%;background:#E8604A;opacity:.16}
+.pill{display:inline-block;background:#1E2433;color:#FFE36B;font-weight:800;border-radius:999px}
