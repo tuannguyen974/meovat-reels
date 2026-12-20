@@ -12,6 +12,7 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 - TikTok: kênh mới @mo.vt24 (KHÔNG dùng kênh chính @tuannguyen7794 nữa).
 - Instagram @nstuan794 (Reels) + Threads @nstuan794: thêm vào bài Facebook (cùng caption câu hỏi A/B), providers facebook+instagram+threads, instagramData {type: REEL, showReelOnFeed: true}, threadsData {}.
 - Bài thứ hai giữ TikTok + YouTube như cũ.
+- Khung 08:30 và 18:30 (21–27/12 trở đi) thuộc luồng video avatar, xem /mnt/project-files/reels/avatar-tuan-1/LICH-DANG.md. Không xếp bài hoạt hình vào 2 khung này.
 
 ## TẠM DỪNG (18/12/2026, theo yêu cầu của Tuấn)
 Tuấn muốn ưu tiên video avatar có hình và giọng. KHÔNG làm thêm video hoạt hình / danh sách / đúng-sai và KHÔNG hẹn giờ lô mới cho tới khi Tuấn nói tiếp. Các bài đã hẹn đến 03/01 giữ nguyên, không xóa.
