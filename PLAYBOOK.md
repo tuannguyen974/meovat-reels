@@ -8,6 +8,11 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 - Video công khai: https://raw.githubusercontent.com/tuannguyen974/meovat-reels/main/videos/<file>.mp4
 
 
+## Kênh đăng (cập nhật 20/12/2026)
+- TikTok: kênh mới @mo.vt24 (KHÔNG dùng kênh chính @tuannguyen7794 nữa).
+- Instagram @nstuan794 (Reels) + Threads @nstuan794: thêm vào bài Facebook (cùng caption câu hỏi A/B), providers facebook+instagram+threads, instagramData {type: REEL, showReelOnFeed: true}, threadsData {}.
+- Bài thứ hai giữ TikTok + YouTube như cũ.
+
 ## TẠM DỪNG (18/12/2026, theo yêu cầu của Tuấn)
 Tuấn muốn ưu tiên video avatar có hình và giọng. KHÔNG làm thêm video hoạt hình / danh sách / đúng-sai và KHÔNG hẹn giờ lô mới cho tới khi Tuấn nói tiếp. Các bài đã hẹn đến 03/01 giữ nguyên, không xóa.
 Lô 04–10/01 (13 video, thiếu 2027-01-10-1130) ĐÃ HẸN DỒN vào 19–21/12 theo yêu cầu Tuấn (đăng hết trong 3 ngày), mỗi video 2 bài (FB / TT+YT), thêm khung 07:30, 17:00, 21:30:
