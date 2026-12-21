@@ -8,6 +8,12 @@ Kế hoạch gốc: https://claude.ai/artifact/7pjGTDZQpVcTvmGt74VFDf
 - Video công khai: https://raw.githubusercontent.com/tuannguyen974/meovat-reels/main/videos/<file>.mp4
 
 
+## Metricool hết lượt miễn phí (21/12/2026)
+- Từ 21/12 Metricool báo "account limit": bài trên Metricool không lên nữa. Tuấn chọn đăng Facebook trực tiếp, không trả phí.
+- Đã hẹn thẳng trên Facebook qua Windsor (facebook_organic_create_video_post / create_photo_post, scheduled_publish_time UTC) đủ lịch 21/12–03/01: 11:30 + 20:00 hoạt hình; 08:30 ảnh gợi mở + 18:30 video avatar 21–27/12 (luồng này lo, luồng avatar không đăng nữa).
+- IG/TikTok/YouTube: chờ Tuấn nối vào Windsor (gói Windsor đang Trial). Threads không đăng video qua Windsor được.
+- Các bài cũ trên Metricool để nguyên (sẽ báo lỗi), không xóa.
+
 ## Kênh đăng (cập nhật 20/12/2026)
 - TikTok: kênh mới @mo.vt24 (KHÔNG dùng kênh chính @tuannguyen7794 nữa).
 - Instagram @nstuan794 (Reels) + Threads @nstuan794: thêm vào bài Facebook (cùng caption câu hỏi A/B), providers facebook+instagram+threads, instagramData {type: REEL, showReelOnFeed: true}, threadsData {}.
