@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Post due Reels to Instagram and videos to Threads via the official Meta APIs.
 
-Reads content/meta-schedule.json (date, time in Asia/Bangkok, video URL, caption).
+Reads content/meta-schedule.json (date, time in Asia/Bangkok, video URL, caption,
+optional "ai": true for realistic AI video, which turns on the platform AI label).
 Posts every entry whose time falls in [now - BEFORE, now + AFTER] minutes.
 Tokens come from env: INS_API_TOKEN (Facebook user token with
 instagram_content_publish) and THREADS_API_TOKEN. Tokens are never printed.
@@ -40,19 +41,32 @@ def wait_ready(url, tok, field, ok, bad, tries=40, gap=15):
         time.sleep(gap)
     raise RuntimeError("container not ready in time")
 
+def ai_label(e, field):
+    return {field: "true"} if e.get("ai") else {}
+
+def label_status(url, tok, field):
+    """Read the AI label back. Never raises: the post is already live by now."""
+    try:
+        return call("GET", url, {"fields": field, "access_token": tok}).get(field, "not returned")
+    except Exception as ex:
+        return f"unreadable ({ex})"
+
 def post_ig(e, tok):
     c = call("POST", f"{FB}/{IG_USER}/media", {
         "media_type": "REELS", "video_url": e["video"], "caption": e["caption"],
-        "share_to_feed": "true", "access_token": tok})["id"]
+        "share_to_feed": "true", "access_token": tok, **ai_label(e, "is_ai_generated")})["id"]
     wait_ready(f"{FB}/{c}", tok, "status_code", {"FINISHED"}, {"ERROR", "EXPIRED"})
-    return call("POST", f"{FB}/{IG_USER}/media_publish",
-                {"creation_id": c, "access_token": tok})["id"]
+    pid = call("POST", f"{FB}/{IG_USER}/media_publish",
+               {"creation_id": c, "access_token": tok})["id"]
+    if e.get("ai"):
+        return f"{pid} AI label={label_status(f'{FB}/{pid}', tok, 'is_ai_generated')}"
+    return pid
 
 def post_threads(e, tok):
     text = e["caption"][:500]
     c = call("POST", f"{TH}/me/threads", {
         "media_type": "VIDEO", "video_url": e["video"], "text": text,
-        "access_token": tok})["id"]
+        "access_token": tok, **ai_label(e, "is_made_with_ai")})["id"]
     wait_ready(f"{TH}/{c}", tok, "status", {"FINISHED"}, {"ERROR", "EXPIRED"})
     return call("POST", f"{TH}/me/threads_publish",
                 {"creation_id": c, "access_token": tok})["id"]
