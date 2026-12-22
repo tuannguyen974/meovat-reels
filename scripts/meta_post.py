@@ -113,13 +113,18 @@ def post_threads(e, tok):
 def main():
     dry = "--dry-run" in sys.argv
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    # --at "YYYY-MM-DD HH:MM": catch-up for one missed slot, ignores the time window
+    at = sys.argv[sys.argv.index("--at") + 1] if "--at" in sys.argv else None
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sched = json.load(open(os.path.join(root, "content", "meta-schedule.json")))
     now = datetime.now(VN)
     due = []
     for e in sched:
         t = datetime.fromisoformat(f"{e['date']}T{e['time']}:00").replace(tzinfo=VN)
-        if now - timedelta(minutes=BEFORE) <= t <= now + timedelta(minutes=AFTER):
+        if at:
+            if f"{e['date']} {e['time']}" == at:
+                due.append((t, e))
+        elif now - timedelta(minutes=BEFORE) <= t <= now + timedelta(minutes=AFTER):
             due.append((t, e))
     print(f"now {now:%Y-%m-%d %H:%M} VN, due: {len(due)}")
     toks = {"ig": os.environ.get("INS_API_TOKEN", ""), "threads": os.environ.get("THREADS_API_TOKEN", "")}
