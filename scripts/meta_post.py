@@ -68,8 +68,15 @@ def post_threads(e, tok):
         "media_type": "VIDEO", "video_url": e["video"], "text": text,
         "access_token": tok, **ai_label(e, "is_made_with_ai")})["id"]
     wait_ready(f"{TH}/{c}", tok, "status", {"FINISHED"}, {"ERROR", "EXPIRED"})
-    return call("POST", f"{TH}/me/threads_publish",
-                {"creation_id": c, "access_token": tok})["id"]
+    pid = call("POST", f"{TH}/me/threads_publish",
+               {"creation_id": c, "access_token": tok})["id"]
+    if e.get("threads_reply"):
+        time.sleep(10)
+        r = call("POST", f"{TH}/me/threads", {"media_type": "TEXT", "text": e["threads_reply"][:500],
+                 "reply_to_id": pid, "access_token": tok})["id"]
+        time.sleep(5)
+        call("POST", f"{TH}/me/threads_publish", {"creation_id": r, "access_token": tok})
+    return pid
 
 def main():
     dry = "--dry-run" in sys.argv
