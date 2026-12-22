@@ -5,11 +5,12 @@ Reads content/meta-schedule.json (date, time in Asia/Bangkok, video URL, caption
 optional "ai": true for realistic AI video, which turns on the platform AI label).
 Posts every entry whose time falls in [now - BEFORE, now + AFTER] minutes.
 Tokens come from env: INS_API_TOKEN (Facebook user token with
-instagram_content_publish) and THREADS_API_TOKEN. Tokens are never printed.
+instagram_content_publish) and THREADS_API_TOKEN. Everything printed, errors and
+tracebacks included, goes through Redactor, so tokens never reach a log.
 
 Usage: python3 scripts/meta_post.py [--dry-run] [--only ig|threads]
 """
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 VN = timezone(timedelta(hours=7))
@@ -17,6 +18,34 @@ IG_USER = "17841405440000536"
 FB = "https://graph.facebook.com/v21.0"
 TH = "https://graph.threads.net/v1.0"
 BEFORE, AFTER = 40, 10  # minutes
+
+TOKEN_ENV = ("INS_API_TOKEN", "THREADS_API_TOKEN")
+TOKEN_RE = re.compile(r"\b(?:THAA|EAA|IGAA|IGQ)[A-Za-z0-9_\-]{16,}|(?<=access_token=)[^&\s\"']+")
+
+def redact(text):
+    for name in TOKEN_ENV:
+        tok = os.environ.get(name, "")
+        if tok:
+            text = text.replace(tok, "***").replace(urllib.parse.quote_plus(tok), "***")
+    return TOKEN_RE.sub("***", text)
+
+class Redactor:
+    """Wraps a text stream. Holds back partial lines so a split token is still caught."""
+    def __init__(self, out):
+        self.out, self.buf = out, ""
+    def write(self, text):
+        self.buf += text
+        done, nl, self.buf = self.buf.rpartition("\n")
+        if nl:
+            self.out.write(redact(done) + nl)
+            self.out.flush()
+        return len(text)
+    def flush(self):
+        self.out.flush()
+    def close_line(self):
+        self.out.write(redact(self.buf))
+        self.buf = ""
+        self.out.flush()
 
 def call(method, url, params):
     data = urllib.parse.urlencode(params).encode()
@@ -26,10 +55,13 @@ def call(method, url, params):
         req = urllib.request.Request(url, data=data, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)
+            res = json.load(r)
+            if isinstance(res, dict):
+                res.pop("paging", None)  # its next/previous links contain the token
+            return res
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        raise RuntimeError(f"HTTP {e.code}: {body[:300]}")
+        raise RuntimeError(f"HTTP {e.code}: {redact(body)[:300]}")
 
 def wait_ready(url, tok, field, ok, bad, tries=40, gap=15):
     for _ in range(tries):
@@ -110,4 +142,7 @@ def main():
     sys.exit(1 if fails else 0)
 
 if __name__ == "__main__":
+    import atexit
+    sys.stdout, sys.stderr = Redactor(sys.stdout), Redactor(sys.stderr)
+    atexit.register(lambda: (sys.stdout.close_line(), sys.stderr.close_line()))
     main()
