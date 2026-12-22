@@ -63,7 +63,7 @@ def post_ig(e, tok):
     return pid
 
 def post_threads(e, tok):
-    text = e["caption"][:500]
+    text = e.get("threads_caption", e["caption"])[:500]
     c = call("POST", f"{TH}/me/threads", {
         "media_type": "VIDEO", "video_url": e["video"], "text": text,
         "access_token": tok, **ai_label(e, "is_made_with_ai")})["id"]
