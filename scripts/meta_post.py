@@ -18,6 +18,24 @@ IG_USER = "17841405440000536"
 FB = "https://graph.facebook.com/v21.0"
 TH = "https://graph.threads.net/v1.0"
 BEFORE, AFTER = 40, 10  # minutes
+# Scheduled run times (VN). With --catch-up, a run posts every entry due after the
+# previous run time and up to now+AFTER, so entries at odd times (e.g. 22:46) are
+# posted by the next run, exactly once, without a ledger. Keep in sync with the
+# "Đăng IG + Threads" scheduled tasks.
+RUN_TIMES = ["06:27", "09:27", "11:30", "18:30", "20:02", "22:52"]
+
+def prev_run(now):
+    """Latest scheduled run time strictly more than 15 minutes before now."""
+    cands = []
+    for d in (0, 1):
+        day = (now - timedelta(days=d)).date()
+        for hm in RUN_TIMES:
+            h, m = map(int, hm.split(":"))
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=VN)
+            if t < now - timedelta(minutes=15):
+                cands.append(t)
+    return max(cands)
+
 
 TOKEN_ENV = ("INS_API_TOKEN", "THREADS_API_TOKEN")
 TOKEN_RE = re.compile(r"\b(?:THAA|EAA|IGAA|IGQ)[A-Za-z0-9_\-]{16,}|(?<=access_token=)[^&\s\"']+")
@@ -115,14 +133,20 @@ def main():
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     # --at "YYYY-MM-DD HH:MM": catch-up for one missed slot, ignores the time window
     at = sys.argv[sys.argv.index("--at") + 1] if "--at" in sys.argv else None
+    catch_up = "--catch-up" in sys.argv
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sched = json.load(open(os.path.join(root, "content", "meta-schedule.json")))
     now = datetime.now(VN)
+    if "--now" in sys.argv:  # testing: --now "YYYY-MM-DD HH:MM"
+        now = datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1]).replace(tzinfo=VN)
     due = []
     for e in sched:
         t = datetime.fromisoformat(f"{e['date']}T{e['time']}:00").replace(tzinfo=VN)
         if at:
             if f"{e['date']} {e['time']}" == at:
+                due.append((t, e))
+        elif catch_up:
+            if prev_run(now) + timedelta(minutes=AFTER) < t <= now + timedelta(minutes=AFTER):
                 due.append((t, e))
         elif now - timedelta(minutes=BEFORE) <= t <= now + timedelta(minutes=AFTER):
             due.append((t, e))
