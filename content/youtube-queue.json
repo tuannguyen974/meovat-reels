@@ -7,9 +7,9 @@
   "video_url": "https://raw.githubusercontent.com/tuannguyen974/meovat-reels/c064ee30bf8d766870790ac0cb2a0bece2491a0a/videos/2026-12-23-ban-hang-v1.mp4",
   "ai": true,
   "affiliate": true,
-  "status": "pending",
-  "youtube_id": null,
-  "uploaded_on": null
+  "status": "scheduled",
+  "youtube_id": "wsBjWCzo3LM",
+  "uploaded_on": "2026-12-23"
  },
  {
   "key": "ban-hang-v2",
