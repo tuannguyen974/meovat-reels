@@ -148,6 +148,8 @@ def main():
         now = datetime.fromisoformat(sys.argv[sys.argv.index("--now") + 1]).replace(tzinfo=VN)
     due = []
     for e in sched:
+        if e.get("cancelled"):
+            continue
         t = datetime.fromisoformat(f"{e['date']}T{e['time']}:00").replace(tzinfo=VN)
         if at:
             if f"{e['date']} {e['time']}" == at:
