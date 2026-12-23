@@ -76,9 +76,11 @@ Từ 01/01/2027 trở đi, mỗi lần viết ý tưởng mới cho bảng A và
 - Chỉ mẹo an toàn, đúng sự thật; không mẹo điện, gas, trộn hóa chất nguy hiểm (trừ khi là cảnh báo).
 - Cột Sản phẩm Shopee: ghi 1 món thật sự dùng trong mẹo. Khi Tuấn đã có link Shopee Affiliate (ghi ở mục Link bên dưới), đưa link vào `firstCommentText` của bài Facebook kèm chữ "link tiếp thị liên kết". Chưa có link thì để trống.
 
-## Chú thích theo nền tảng (tạo 2 bài Metricool cho mỗi video)
-1. **Facebook** (providers facebook, facebookData.type REEL): dòng 1 từ khóa + lợi ích, 2–3 dòng tóm tắt bước, câu hỏi A/B mời bình luận ("Comment 1 hoặc 2"), hashtag `#meovat #meovatcuocsong #meohay` + 1 chủ đề.
-2. **TikTok + YouTube Shorts** (providers tiktok, youtube): dòng đầu là đúng cụm từ người ta gõ tìm ("cách tẩy cặn ấm siêu tốc"), sau đó 1–2 câu, 3–5 hashtag. youtubeData: type short, tiêu đề dưới 60 ký tự có từ khóa + #shorts, madeForKids false, category HOWTO_STYLE.
+## Chú thích theo nền tảng (từ 23/12/2026)
+Theo `SEO.md` trong skill `san-xuat-video-avatar` (repo meovat; bản sao `/mnt/project-files/seo/SEO.md`). Tóm tắt:
+- Dòng 1 là cụm từ người ta thật sự tìm + lợi ích; các bước đánh số; câu hỏi thật, không viết "Comment 1 hoặc 2".
+- Facebook, Instagram: 3–4 hashtag, thẻ đúng chủ đề trước, `#meovat` sau cùng. Threads: `threads_caption` 1 hashtag, dưới 495 ký tự (emoji tính theo byte).
+- YouTube Shorts: tiêu đề dưới 60 ký tự, có từ khóa + #shorts, madeForKids false, category HOWTO_STYLE.
 
 ## Link Shopee Affiliate
 (chưa có)
