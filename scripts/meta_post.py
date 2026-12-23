@@ -22,6 +22,13 @@ BEFORE, AFTER = 40, 10  # minutes
 # previous run time and up to now+AFTER, so entries at odd times (e.g. 22:46) are
 # posted by the next run, exactly once, without a ledger. Keep in sync with the
 # "Đăng IG + Threads" scheduled tasks.
+# Meta treats Facebook, Instagram and Threads as one actor: never publish the same
+# content on two of them at once. Facebook goes out at the scheduled time t (scheduled
+# on Meta's side), Instagram at t+5 min, Threads at t+10 min, and any two publish
+# calls in one run are at least GAP apart. Rule from Tuan, 23/12/2026.
+GAP = timedelta(minutes=5)
+OFFSET = {"ig": GAP, "threads": 2 * GAP}
+
 RUN_TIMES = ["06:27", "09:27", "11:30", "18:30", "20:02", "22:52"]
 
 def prev_run(now):
@@ -153,6 +160,7 @@ def main():
     print(f"now {now:%Y-%m-%d %H:%M} VN, due: {len(due)}")
     toks = {"ig": os.environ.get("INS_API_TOKEN", ""), "threads": os.environ.get("THREADS_API_TOKEN", "")}
     fails = 0
+    last_call = None
     for t, e in sorted(due, key=lambda x: x[0]):
         name = e["video"].rsplit("/", 1)[-1]
         for net, fn in (("ig", post_ig), ("threads", post_threads)):
@@ -160,8 +168,16 @@ def main():
                 continue
             if not toks[net]:
                 print(f"{e['date']} {e['time']} {net}: SKIP (token missing)"); fails += 1; continue
+            start = t + OFFSET[net]
+            if last_call:
+                start = max(start, last_call + GAP)
             if dry:
-                print(f"{e['date']} {e['time']} {net}: would post {name}"); continue
+                print(f"{e['date']} {e['time']} {net}: would post {name} at {start:%H:%M}"); last_call = start; continue
+            wait = (start - datetime.now(VN)).total_seconds()
+            if wait > 0:
+                print(f"{net}: waiting {int(wait)}s (Meta gap rule)"); sys.stdout.flush()
+                time.sleep(wait)
+            last_call = datetime.now(VN)
             try:
                 pid = fn(e, toks[net])
                 print(f"{e['date']} {e['time']} {net}: OK {pid} ({name})")
