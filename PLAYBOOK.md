@@ -85,7 +85,7 @@ Theo `SEO.md` trong skill `san-xuat-video-avatar` (repo meovat; bản sao `/mnt/
 ## Link Shopee Affiliate (anh Tuan chốt 23/12/2026: link chỉ để nơi bấm được)
 - Facebook: link món chủ lực ở cuối mô tả, ngay sau dòng "(Video có AI hỗ trợ và gắn link tiếp thị liên kết)", để hiện thẻ sản phẩm. Món phụ: mỗi món một bình luận, không bình luận lại món chủ lực, không ghim. Giữ câu "Đồ dùng trong video mình để ở phần bình luận".
 - Threads (`threads_replies`): mỗi món một trả lời, món chủ lực để cuối; không viết "Các món còn lại ở bình luận bên dưới". Caption giữ câu "Đồ dùng… phần bình luận".
-- Instagram (`caption` trong meta-schedule.json): không link, không bình luận link, bỏ câu "Đồ dùng… phần bình luận". Vẫn giữ dòng AI + tiếp thị liên kết cuối caption.
+- Instagram (`caption` trong meta-schedule.json): không link, không bình luận link, bỏ câu "Đồ dùng… phần bình luận"; thay bằng câu "Link đồ dùng có trên fanpage, bấm link ở trang cá nhân nha 👆" (đặt trước hashtag; trang cá nhân IG đã gắn link fanpage từ 23/12). Vẫn giữ dòng AI + tiếp thị liên kết cuối caption.
 - TikTok, YouTube: không gắn link; bật nhãn nội dung thương hiệu / quảng cáo trả phí.
 - Danh sách link từng video: /mnt/project-files/ban-hang/lo-ban-hang/binh-luan-ghim/Vn.md.
 
