@@ -111,7 +111,8 @@ def label_status(url, tok, field):
 def post_ig(e, tok):
     c = call("POST", f"{FB}/{IG_USER}/media", {
         "media_type": "REELS", "video_url": e["video"], "caption": e["caption"],
-        "share_to_feed": "true", "access_token": tok, **ai_label(e, "is_ai_generated")})["id"]
+        "share_to_feed": "true", "access_token": tok, **ai_label(e, "is_ai_generated"),
+        **({"cover_url": e["cover"]} if e.get("cover") else {})})["id"]
     wait_ready(f"{FB}/{c}", tok, "status_code", {"FINISHED"}, {"ERROR", "EXPIRED"})
     pid = call("POST", f"{FB}/{IG_USER}/media_publish",
                {"creation_id": c, "access_token": tok})["id"]
